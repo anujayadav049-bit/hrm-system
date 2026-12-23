@@ -31,11 +31,15 @@
     <a href="/"><button type="button">Admin Login</button></a>
     <a href="/employee-login"><button class="active" type="button">Employee Login</button></a>
   </div>
-  <form action="/employee-dashboard">
+     @if(session('error'))
+    <div style="background:#f8d7da;color:#721c24;padding:12px;border-radius:8px;margin-bottom:15px;font-size:14px;">{{ session('error') }}</div>
+  @endif
+  <form method="POST" action="/employee-login">
+    @csrf
     <label>Email</label>
-    <input type="email" placeholder="Enter your email" required>
+    <input type="email" name="email" placeholder="Enter your email" required>
     <label>Password</label>
-    <input type="password" placeholder="Enter your password" required>
+    <input type="password" name="password" placeholder="Enter your password" required>
     <button class="login-btn" type="submit">Login</button>
   </form>
   <div class="forgot"><a href="#">Forgot Password?</a></div>

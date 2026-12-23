@@ -48,4 +48,30 @@ class AttendanceController extends Controller
 
         return redirect('/attendance?date=' . $date)->with('success', 'Attendance saved successfully.');
     }
+
+    public function report(Request $request)
+    {
+        $employees = Employee::all();
+        $month = $request->month ?? now()->format('Y-m');
+        $employeeId = $request->employee_id ?? ($employees->first()->id ?? null);
+        $employee = Employee::find($employeeId);
+
+        $start = \Carbon\Carbon::parse($month . '-01');
+        $daysInMonth = $start->daysInMonth;
+
+        $attendances = Attendance::where('employee_id', $employeeId)
+            ->whereYear('date', $start->year)
+            ->whereMonth('date', $start->month)
+            ->get()
+            ->keyBy(function ($item) {
+                return \Carbon\Carbon::parse($item->date)->format('Y-m-d');
+            });
+
+        $present = $attendances->where('status', 'Present')->count();
+        $absent = $attendances->where('status', 'Absent')->count();
+        $late = $attendances->where('status', 'Late')->count();
+        $onLeave = $attendances->where('status', 'On Leave')->count();
+
+        return view('attendance-report', compact('employees', 'employee', 'employeeId', 'month', 'start', 'daysInMonth', 'attendances', 'present', 'absent', 'late', 'onLeave'));
+    }
 }

@@ -16,5 +16,6 @@ class Employee extends Model
         'joining_date',
         'salary',
         'status',
+        'password',
     ];
 }

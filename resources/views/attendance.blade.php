@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <title>NexInfoSoft HRM - Attendance</title>
 <style>
-    * { margin:0; padding:0; box-sizing:border-box; font-family:Arial, sans-serif; }
+        * { margin:0; padding:0; box-sizing:border-box; font-family:Arial, sans-serif; }
   body { display:flex; background:#eef2f7; }
   .sidebar { width:230px; height:100vh; background:#1e3a5f; color:white; padding:25px 0; position:fixed; }
   .sidebar h1 { font-size:24px; padding:0 25px; }
@@ -22,6 +22,7 @@
   .head input { padding:10px; border:1px solid #ccc; border-radius:8px; }
   .head .date-side { display:flex; align-items:center; gap:10px; }
   .today-btn { background:white; color:#1e3a5f; border:1px solid #1e3a5f; padding:9px 16px; border-radius:8px; text-decoration:none; font-size:14px; }
+  .report-btn { background:#1e3a5f; color:white; padding:10px 16px; border-radius:8px; text-decoration:none; font-size:14px; }
   table { width:100%; border-collapse:collapse; }
   th, td { text-align:left; padding:12px; border-bottom:1px solid #eee; font-size:14px; }
   th { color:#1e3a5f; }
@@ -66,6 +67,7 @@
         <div class="date-side">
           <input type="date" name="date" value="{{ $date ?? $today }}" onchange="window.location.href='/attendance?date=' + this.value">
           <a href="/attendance" class="today-btn">Today</a>
+          <a href="/attendance/report" class="report-btn">Report</a>
         </div>
       </div>
 
